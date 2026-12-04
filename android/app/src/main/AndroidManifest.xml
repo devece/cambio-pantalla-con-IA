@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Leer la foto del auto directo del almacenamiento cuando el explorador de la radio no la entrega (Android 12 o menos). -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!-- para avisar de una versión nueva apenas la radio tenga internet -->
     <!-- Velocidad y alerta de velocidad (solo mientras la pantalla de inicio está abierta). -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />

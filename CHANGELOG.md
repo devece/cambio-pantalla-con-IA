@@ -7,6 +7,8 @@ Cómo se publica una versión: `docs/RELEASE.md`.
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-12-04
+
 ### Cambiado
 - **El aviso de versión nueva sale apenas la radio tenga internet.** Antes solo se revisaba al abrir la app; ahora, si la radio se conecta con Tablero ya abierto, la revisión ocurre en ese momento (sigue sin consultar más de una vez cada 6 horas). Instalar sigue pidiendo la confirmación de Android y conserva tus ajustes y tu foto.
 - **El mapa de Google es opcional y viene apagado.** Cada imagen de Google tiene costo, así que por defecto se usa el mapa libre (OpenStreetMap). Quien quiera el estilo de Google lo enciende en Ajustes con «Usar el mapa de Google Maps».
@@ -19,6 +21,7 @@ Cómo se publica una versión: `docs/RELEASE.md`.
 - **El mapa ya se ve en la pantalla principal.** El diseño Estelar (el de fábrica) ahora trae un mapa en vivo entre la música y el clima, y el diseño Tablero muestra el mapa real en vez del dibujo de ejemplo. Antes solo lo tenía Consola.
 
 ### Arreglado
+- **La foto del auto ya no falla con «La radio no entregó la foto» cuando el explorador de Descargas de la radio se niega a abrirla.** Si el explorador no entrega el archivo, la app ahora lo lee directo por su ruta real. Para eso pide una vez el permiso de leer archivos, y se abre el explorador igual si se rechaza.
 - **Subir la foto del auto ya no falla con algunos exploradores de archivos.** Algunas radios entregaban la foto de una forma que daba «No se pudo abrir la foto» aunque la imagen estuviera bien. Ahora se prueban varias formas de abrirla, y el mensaje de error dice qué hacer. Lo mismo para el fondo de pantalla.
 - **El engranaje de ajustes ya no tapa la hora.** En la pantalla de la radio, el engranaje de arriba a la derecha quedaba encima de la hora pequeña en 8 de las 9 distribuciones (todas menos Consola), tanto horizontal como vertical. Ahora la hora se corre a su izquierda.
 

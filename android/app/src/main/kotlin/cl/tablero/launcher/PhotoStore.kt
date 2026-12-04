@@ -61,7 +61,7 @@ class PhotoStore(context: Context, private val rear: Boolean = false) {
     fun save(uri: Uri): String? {
         try {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            ImageSource.open(appContext, uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return "La radio no entregó la foto. Prueba elegirla con otro explorador de archivos o cópiala a la carpeta Descargas."
+            ImageSource.open(appContext, uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return "La radio no entregó la foto. Prueba elegirla con otro explorador de archivos o cópiala a la carpeta Descargas. (${uri.scheme}://${uri.authority ?: ""})"
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return "Ese archivo no es una imagen."
             var sample = 1
             while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= MAX_SIDE) sample *= 2

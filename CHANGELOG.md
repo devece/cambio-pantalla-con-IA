@@ -7,6 +7,9 @@ Cómo se publica una versión: `docs/RELEASE.md`.
 
 ## [Sin publicar]
 
+### Corregido
+- **La foto del auto ya no falla con «La radio no entregó la foto» cuando el explorador de Descargas de la radio se niega a abrirla.** Si el explorador no entrega el archivo, la app ahora lo lee directo por su ruta real. Para eso pide una vez el permiso de leer archivos, y se abre el explorador igual si se rechaza.
+
 ### Cambiado
 - **El aviso de versión nueva sale apenas la radio tenga internet.** Antes solo se revisaba al abrir la app; ahora, si la radio se conecta con Tablero ya abierto, la revisión ocurre en ese momento (sigue sin consultar más de una vez cada 6 horas). Instalar sigue pidiendo la confirmación de Android y conserva tus ajustes y tu foto.
 - **El mapa de Google es opcional y viene apagado.** Cada imagen de Google tiene costo, así que por defecto se usa el mapa libre (OpenStreetMap). Quien quiera el estilo de Google lo enciende en Ajustes con «Usar el mapa de Google Maps».

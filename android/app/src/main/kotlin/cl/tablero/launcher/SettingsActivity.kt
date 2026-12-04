@@ -457,6 +457,22 @@ class SettingsActivity : Activity() {
 
     /** Abre la galería o el explorador de archivos de la radio. Muchas radios no traen uno: ahí se avisa en vez de no hacer nada. */
     private fun pickPhoto(request: Int = REQ_PHOTO) {
+        // Con permiso de lectura la app puede leer el archivo por su ruta si el explorador no lo entrega. Se pide una sola vez.
+        if (android.os.Build.VERSION.SDK_INT in android.os.Build.VERSION_CODES.M..32 &&
+            checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED &&
+            !getSharedPreferences("tablero_permisos", MODE_PRIVATE).getBoolean("storage_asked", false)
+        ) {
+            getSharedPreferences("tablero_permisos", MODE_PRIVATE).edit().putBoolean("storage_asked", true).apply()
+            pendingPickRequest = request
+            requestPermissions(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), REQ_STORAGE)
+            return
+        }
+        launchPicker(request)
+    }
+
+    private var pendingPickRequest = REQ_PHOTO
+
+    private fun launchPicker(request: Int) {
         val intent = android.content.Intent(android.content.Intent.ACTION_GET_CONTENT).apply {
             type = "image/*"
             addCategory(android.content.Intent.CATEGORY_OPENABLE)
@@ -1047,6 +1063,10 @@ class SettingsActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQ_STORAGE) { // se haya dado o no el permiso, se abre el explorador
+            launchPicker(pendingPickRequest)
+            return
+        }
         if (requestCode == REQ_SCAN) {
             val next = afterScanPermission
             afterScanPermission = null
@@ -1136,6 +1156,7 @@ class SettingsActivity : Activity() {
         const val REQ_BLUETOOTH = 71
         const val REQ_SCAN = 72
         const val COFFEE_URL = "https://ko-fi.com/daniexpress"
+        const val REQ_STORAGE = 73
         const val REQ_PHOTO = 41
         const val REQ_PHOTO_REAR = 42
         const val REQ_BG = 43

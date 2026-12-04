@@ -8,6 +8,7 @@ La pantalla de inicio puede mostrar el **mapa de Google** (tu posición y rumbo)
 - La pantalla pide la imagen sin llave; la app (`WebLauncher.googleMapResponse`) le pone la llave y se identifica con su **paquete** y la **huella SHA-1 de su firma** (`X-Android-Package`, `X-Android-Cert`).
 - Solo pasan las peticiones que la pantalla hace (`GoogleMaps.parse`): centro, zoom 15, 640×640, escala 2, de día o de noche. Nada más llega a Google con la llave.
 - Se baja una imagen y se desliza mientras avanzas; recién se pide otra al alejarte unos 240 m del centro.
+- **Es opcional.** Viene apagado: se enciende en Ajustes con «Usar el mapa de Google Maps» (la casilla solo aparece en las compilaciones que traen llave). Así el costo lo generan solo quienes lo piden.
 - **Sin llave** (o sin internet) el mapa sigue siendo el de OpenStreetMap, con su copia para ver sin conexión. Con Google no hay «Guardar mapa»: las condiciones de Google no permiten guardar sus imágenes.
 
 ## Cómo activarlo (una vez)

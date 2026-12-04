@@ -111,7 +111,7 @@ class WebLauncher(private val activity: Activity, private val designJson: String
                 // La bienvenida (movimiento) corre una vez por arranque de la app, no cada vez que se vuelve de Ajustes y se recrea esta vista.
                 v.evaluateJavascript("TBApp.init(" + JSONObject.quote(designJson) + ", {welcome:" + playWelcome + "})", null)
                 v.evaluateJavascript("TBApp.setOrient(" + JSONObject.quote(settings.orient()) + ")", null)
-                if (googleMapsKey.isNotEmpty()) v.evaluateJavascript("TBApp.setMapProvider('google')", null)
+                if (googleMapsKey.isNotEmpty() && settings.googleMap()) v.evaluateJavascript("TBApp.setMapProvider('google')", null)
                 progressJson(settings.load())?.let { v.evaluateJavascript("TBApp.setProgress(" + JSONObject.quote(it) + ")", null) }
                 pending.forEach { v.evaluateJavascript(it, null) }
                 pending.clear()
@@ -126,7 +126,7 @@ class WebLauncher(private val activity: Activity, private val designJson: String
      * sirva desde Tablero. Si Google no responde, la pantalla deja a la vista el dibujo de fondo.
      */
     private fun googleMapResponse(request: WebResourceRequest): WebResourceResponse? {
-        if (googleMapsKey.isEmpty() || request.url.path != GoogleMaps.PATH) return null
+        if (googleMapsKey.isEmpty() || !settings.googleMap() || request.url.path != GoogleMaps.PATH) return null
         val params = request.url.queryParameterNames.associateWith { request.url.getQueryParameter(it).orEmpty() }
         val req = GoogleMaps.parse(params)
             ?: return WebResourceResponse("image/png", null, 400, "Petición no válida", emptyMap(), ByteArrayInputStream(ByteArray(0)))

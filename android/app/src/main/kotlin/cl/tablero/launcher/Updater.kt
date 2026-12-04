@@ -9,6 +9,10 @@ import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.os.Build
 import android.widget.Toast
 import cl.tablero.core.AppUpdate
@@ -31,6 +35,42 @@ object Updater {
 
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("tablero_update", Context.MODE_PRIVATE)
 
+    @Volatile private var checking = false
+    private var netCallback: ConnectivityManager.NetworkCallback? = null
+
+    /**
+     * Revisa apenas la radio tenga internet (y no solo al abrir la app). Se llama al volver a la pantalla y se suelta en
+     * [stopWatchingNetwork]. El intervalo de [checkAndOffer] evita avisar o consultar de más.
+     */
+    fun watchNetwork(activity: Activity) {
+        if (!BuildConfig.IN_APP_UPDATE || netCallback != null) return
+        try {
+            val cm = activity.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            val request = NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).apply {
+                // Solo cuando la red de verdad sale a internet (no una Wi-Fi sin salida).
+                if (Build.VERSION.SDK_INT >= 23) addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            }.build()
+            val cb = object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) {
+                    checkAndOffer(activity, manual = false)
+                }
+            }
+            cm.registerNetworkCallback(request, cb)
+            netCallback = cb
+        } catch (e: Exception) {
+            // Sin permiso o sin servicio de red: queda la revisión al abrir la app.
+        }
+    }
+
+    fun stopWatchingNetwork(activity: Activity) {
+        val cb = netCallback ?: return
+        netCallback = null
+        try {
+            (activity.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager).unregisterNetworkCallback(cb)
+        } catch (e: Exception) {
+        }
+    }
+
     fun installedCode(): Int = BuildConfig.VERSION_CODE
 
     fun installedName(): String = BuildConfig.VERSION_NAME
@@ -44,8 +84,10 @@ object Updater {
         if (!BuildConfig.IN_APP_UPDATE) return
         val p = prefs(activity)
         if (!manual && System.currentTimeMillis() - p.getLong("lastCheck", 0L) < CHECK_EVERY_MS) return
+        if (checking) return
+        checking = true
         Thread {
-            val latest = fetchLatest()
+            val latest = try { fetchLatest() } finally { checking = false }
             if (latest != null || manual) p.edit().putLong("lastCheck", System.currentTimeMillis()).apply()
             activity.runOnUiThread {
                 if (activity.isFinishing || activity.isDestroyed) return@runOnUiThread

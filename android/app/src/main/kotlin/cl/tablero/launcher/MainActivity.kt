@@ -153,6 +153,7 @@ class MainActivity : Activity() {
     // Al volver de Ajustes hay que redibujar con lo nuevo.
     override fun onResume() {
         super.onResume()
+        Updater.watchNetwork(this)
         config = Gate.apply(settings.load(), entitlement.limits)
         web?.destroy()
         web = null
@@ -207,6 +208,7 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
+        Updater.stopWatchingNetwork(this)
         obdClient?.stop()
         obdClient = null
         odometerListener?.let { settings.removeOdometerListener(it) }

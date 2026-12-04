@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!-- para avisar de una versión nueva apenas la radio tenga internet -->
     <!-- Velocidad y alerta de velocidad (solo mientras la pantalla de inicio está abierta). -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 

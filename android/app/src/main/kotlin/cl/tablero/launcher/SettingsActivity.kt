@@ -62,6 +62,7 @@ class SettingsActivity : Activity() {
     private lateinit var lookSceneTime: Spinner
     private lateinit var lookSeason: Spinner
     private lateinit var orientSpinner: Spinner
+    private var googleMapBox: CheckBox? = null
     private lateinit var motionSpinner: Spinner
     private var lookAccent = ""
     private val accentChips = linkedMapOf<String, View>()
@@ -343,6 +344,7 @@ class SettingsActivity : Activity() {
             ),
         )
         settings.setOrient(pickedId(orientSpinner))
+        googleMapBox?.let { settings.setGoogleMap(it.isChecked) }
         Toast.makeText(this, "Guardado", Toast.LENGTH_SHORT).show()
         finish()
     }
@@ -655,6 +657,9 @@ class SettingsActivity : Activity() {
         lookSceneTime = lookSpinner("Hora del fondo", Look.SCENE_TIMES, look.sceneTime)
         lookSeason = lookSpinner("Decoración de temporada", Look.SEASONS, look.season)
         orientSpinner = lookSpinner("Orientación de la pantalla (Como viene = automática)", linkedMapOf("v" to "Vertical", "h" to "Horizontal"), settings.orient())
+        if (BuildConfig.GOOGLE_MAPS_API_KEY.isNotEmpty()) {
+            googleMapBox = check("Usar el mapa de Google Maps (necesita internet; si lo apagas se usa el mapa libre)", settings.googleMap(), true)
+        }
         motionSpinner = lookSpinner("Movimiento de la pantalla de inicio", Motion.OPTIONS, motion, blank = null)
         form.addView(TextView(this).apply {
             text = "Color de acento"

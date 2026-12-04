@@ -8,6 +8,7 @@ Cómo se publica una versión: `docs/RELEASE.md`.
 ## [Sin publicar]
 
 ### Cambiado
+- **El mapa de Google es opcional y viene apagado.** Cada imagen de Google tiene costo, así que por defecto se usa el mapa libre (OpenStreetMap). Quien quiera el estilo de Google lo enciende en Ajustes con «Usar el mapa de Google Maps».
 - **El café de regalo se ve en todo el sitio.** «Invítame un café» ahora aparece en la barra de arriba, en la portada, después de los pasos de instalación, en dos preguntas frecuentes, en su propia sección, en el cierre de la página y en el pie. Sigue siendo opcional y abre Ko-fi.
 - **El sitio se rediseñó con mucho menos texto.** La portada pasó de unas 3.500 palabras a menos de la mitad: títulos cortos, íconos y frases de una línea. Se quitaron las secciones largas (el problema, la comparación del scanner, las tarjetas por país) y las preguntas frecuentes bajaron a las 6 más útiles. Nueva identidad visual: tablero de instrumentos y carretera (asfalto, amarillo de calzada, letras condensadas) y los pasos de instalación como paradas en una carretera. El configurador funciona igual. Corrige además una frase repetida en la tarjeta de contacto.
 
@@ -15,6 +16,9 @@ Cómo se publica una versión: `docs/RELEASE.md`.
 - **Mapa de Google en la pantalla de inicio.** La app puede mostrar el mapa de Google Maps (tu posición y rumbo, de día y de noche) y, si no hay llave o internet, vuelve al mapa de OpenStreetMap. Funciona también en radios sin Google Play. Con el mapa de Google no aparece «Guardar mapa» (Google no permite guardar sus imágenes). Cómo activarlo: `docs/MAPA_GOOGLE.md`.
 - **El mapa de Google cubre todo el recuadro** también en radios verticales y muestra «Google Maps» en una esquina.
 - **El mapa ya se ve en la pantalla principal.** El diseño Estelar (el de fábrica) ahora trae un mapa en vivo entre la música y el clima, y el diseño Tablero muestra el mapa real en vez del dibujo de ejemplo. Antes solo lo tenía Consola.
+
+### Arreglado
+- **El engranaje de ajustes ya no tapa la hora.** En la pantalla de la radio, el engranaje de arriba a la derecha quedaba encima de la hora pequeña en 8 de las 9 distribuciones (todas menos Consola), tanto horizontal como vertical. Ahora la hora se corre a su izquierda.
 
 ## [0.5.0] - 2026-11-21
 

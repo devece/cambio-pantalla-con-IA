@@ -70,6 +70,13 @@ class SettingsStore(context: Context) {
     }
 
     /** Orientación elegida en Ajustes: "v" (vertical), "h" (horizontal) o "" (automática, según la pantalla de la radio). */
+    /** ¿Usar el mapa de Google? Es opcional y viene apagado: cada imagen de Google tiene costo y el mapa libre sirve igual. */
+    fun googleMap(): Boolean = p.getBoolean("googleMap", false)
+
+    fun setGoogleMap(on: Boolean) {
+        p.edit().putBoolean("googleMap", on).apply()
+    }
+
     fun orient(): String = (p.getString("orient", "") ?: "").takeIf { it == "v" || it == "h" } ?: ""
 
     fun setOrient(mode: String) {

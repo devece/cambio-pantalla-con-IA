@@ -476,7 +476,10 @@ class SettingsActivity : Activity() {
             return
         }
         if ((requestCode != REQ_PHOTO && requestCode != REQ_PHOTO_REAR && requestCode != REQ_BG) || resultCode != RESULT_OK) return
-        val uri = data?.data ?: return
+        val uri = data?.data ?: data?.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri ?: run {
+            Toast.makeText(this, "El explorador no entregó la foto. Prueba con otro.", Toast.LENGTH_LONG).show()
+            return
+        }
         if (requestCode == REQ_BG) {
             bgStatus.text = "Guardando el fondo…"
             Thread {

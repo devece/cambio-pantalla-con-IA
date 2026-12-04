@@ -60,14 +60,13 @@ class PhotoStore(context: Context, private val rear: Boolean = false) {
     /** Lee, achica y guarda la foto. Bloquea el hilo: usar fuera del hilo principal. Devuelve null si salió bien, o el motivo. */
     fun save(uri: Uri): String? {
         try {
-            val resolver = appContext.contentResolver
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return "No se pudo abrir la foto."
+            ImageSource.open(appContext, uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return "La radio no entregó la foto. Prueba elegirla con otro explorador de archivos o cópiala a la carpeta Descargas."
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return "Ese archivo no es una imagen."
             var sample = 1
             while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= MAX_SIDE) sample *= 2
             val options = BitmapFactory.Options().apply { inSampleSize = sample }
-            val decoded = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) } ?: return "No se pudo leer la foto."
+            val decoded = ImageSource.open(appContext, uri)?.use { BitmapFactory.decodeStream(it, null, options) } ?: return "No se pudo leer la foto."
             val longSide = maxOf(decoded.width, decoded.height)
             val bitmap = if (longSide > MAX_SIDE) {
                 val scale = MAX_SIDE.toFloat() / longSide

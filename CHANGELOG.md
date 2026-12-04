@@ -19,6 +19,7 @@ Cómo se publica una versión: `docs/RELEASE.md`.
 - **El mapa ya se ve en la pantalla principal.** El diseño Estelar (el de fábrica) ahora trae un mapa en vivo entre la música y el clima, y el diseño Tablero muestra el mapa real en vez del dibujo de ejemplo. Antes solo lo tenía Consola.
 
 ### Arreglado
+- **Subir la foto del auto ya no falla con algunos exploradores de archivos.** Algunas radios entregaban la foto de una forma que daba «No se pudo abrir la foto» aunque la imagen estuviera bien. Ahora se prueban varias formas de abrirla, y el mensaje de error dice qué hacer. Lo mismo para el fondo de pantalla.
 - **El engranaje de ajustes ya no tapa la hora.** En la pantalla de la radio, el engranaje de arriba a la derecha quedaba encima de la hora pequeña en 8 de las 9 distribuciones (todas menos Consola), tanto horizontal como vertical. Ahora la hora se corre a su izquierda.
 
 ## [0.5.0] - 2026-11-21
